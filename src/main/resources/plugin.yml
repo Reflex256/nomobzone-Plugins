@@ -1,0 +1,16 @@
+name: NoMobZone
+version: 1.0.0
+main: cz.dexoop.nomobzone.NoMobZonePlugin
+api-version: '26.3'
+author: Dexoop
+description: Oblasti (zony), ve kterych se nespawnuji zombie, skeletoni, creepeři a pavouci.
+commands:
+  nomob:
+    description: Sprava zon bez spawnu nepratel
+    usage: /<command> <pos1|pos2|create|remove|list|info|here|clear|reload>
+    aliases: [nomobzone, nmz]
+    permission: nomobzone.admin
+permissions:
+  nomobzone.admin:
+    description: Vytvareni a mazani zon
+    default: op
