@@ -15,7 +15,7 @@ public final class SpawnListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onSpawn(CreatureSpawnEvent event) {
-        if (!plugin.isBlockedReason(event.getSpawnReason())) {
+        if (!plugin.blockSpawning() || !plugin.isBlockedReason(event.getSpawnReason())) {
             return;
         }
         if (!plugin.isBlockedMob(event.getEntity())) {

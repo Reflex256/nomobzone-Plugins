@@ -17,7 +17,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * NoMobZone - v zadanych oblastech se nespawnuji zombie, skeletoni, creepeři a pavouci.
+ * NoMobZone - v zadanych oblastech creeperi nenici okoli (a volitelne se nespawnuji nepratele).
  */
 public final class NoMobZonePlugin extends JavaPlugin {
 
@@ -30,6 +30,9 @@ public final class NoMobZonePlugin extends JavaPlugin {
     private boolean blockZombifiedPiglin;
     private boolean blockAllHostile;
     private boolean removeExisting;
+    private boolean blockSpawning;
+    private boolean creeperNoBlockDamage;
+    private boolean allExplosionsNoBlockDamage;
     private final Set<SpawnReason> reasons = EnumSet.noneOf(SpawnReason.class);
     private String prefix = "";
 
@@ -41,6 +44,7 @@ public final class NoMobZonePlugin extends JavaPlugin {
         readConfig();
 
         getServer().getPluginManager().registerEvents(new SpawnListener(this), this);
+        getServer().getPluginManager().registerEvents(new ExplosionListener(this), this);
 
         ZoneCommand command = new ZoneCommand(this);
         var cmd = getCommand("nomob");
@@ -66,6 +70,9 @@ public final class NoMobZonePlugin extends JavaPlugin {
         blockZombifiedPiglin = c.getBoolean("blocked.zombified-piglin", false);
         blockAllHostile = c.getBoolean("blocked.all-hostile", false);
         removeExisting = c.getBoolean("remove-existing-on-create", true);
+        blockSpawning = c.getBoolean("spawn-blocking", false);
+        creeperNoBlockDamage = c.getBoolean("explosions.creeper-no-block-damage", true);
+        allExplosionsNoBlockDamage = c.getBoolean("explosions.all-explosions-no-block-damage", false);
         prefix = c.getString("messages.prefix", "");
 
         reasons.clear();
@@ -122,7 +129,19 @@ public final class NoMobZonePlugin extends JavaPlugin {
     }
 
     public boolean removeExistingOnCreate() {
-        return removeExisting;
+        return removeExisting && blockSpawning;
+    }
+
+    public boolean blockSpawning() {
+        return blockSpawning;
+    }
+
+    public boolean creeperNoBlockDamage() {
+        return creeperNoBlockDamage;
+    }
+
+    public boolean allExplosionsNoBlockDamage() {
+        return allExplosionsNoBlockDamage;
     }
 
     public String prefix() {

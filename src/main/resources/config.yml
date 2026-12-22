@@ -1,17 +1,27 @@
-# NoMobZone - zony, kde se nespawnuji nepratelska moby.
-# Zony se vytvari prikazem /nomob create (viz README) a ukladaji se do zones.yml.
+# NoMobZone - zony (oblasti) se zvlastnimi pravidly.
+# Zony se vytvari prikazem /nomob create a ukladaji se do zones.yml.
 
-# Ktera moby se v zonach NESMI spawnovat
+# ---- Vybuchy ---------------------------------------------------------------
+explosions:
+  # Creeper v zone NEPOSKODI okoli (zadne diry v zemi ani zniceni bloku).
+  # Hraci a zvirata v dosahu vybuchu dal dostanou zraneni.
+  creeper-no-block-damage: true
+  # true = i vsechny ostatni vybuchy (TNT, ghast, wither, postel...) nicit bloky v zone nebudou
+  all-explosions-no-block-damage: false
+
+# ---- Blokovani spawnu (ve vychozim stavu VYPNUTO) --------------------------
+# Kdyz zapnes, v zonach se nebudou spawnovat vybrana nepratelska moby.
+spawn-blocking: false
+
 blocked:
   zombie: true             # zombie, husk, drowned, zombie villager
   skeleton: true           # skeleton, stray, bogged, wither skeleton
   creeper: true
-  spider: true             # spider (pavouk) a cave spider
+  spider: true             # spider a cave spider
   zombified-piglin: false  # zombifikovany piglin (Nether)
-  all-hostile: false       # true = VSECHNA nepratelska moby (witch, enderman, phantom, slime...)
+  all-hostile: false       # true = VSECHNA nepratelska moby
 
-# Duvody spawnu, ktere se blokuji (nazvy z Bukkit CreatureSpawnEvent.SpawnReason).
-# SPAWN_EGG, COMMAND a CUSTOM zamerne chybi, aby je admin mohl v zone dal vyvolat rucne.
+# Duvody spawnu, ktere se blokuji (jen kdyz je spawn-blocking: true).
 spawn-reasons:
   - NATURAL
   - CHUNK_GEN
@@ -24,8 +34,8 @@ spawn-reasons:
   - PATROL
   - RAID
 
-# Po vytvoreni zony smazat nepratele, kteri uz v ni jsou (jen v nactenych chuncich).
-# Moby s vlastnim jmenem (jmenovka) se nikdy nemazou.
+# Po vytvoreni zony smazat nepratele, kteri v ni uz jsou (plati jen kdyz je spawn-blocking: true).
+# Moby s vlastnim jmenem se nikdy nemazou.
 remove-existing-on-create: true
 
 messages:
